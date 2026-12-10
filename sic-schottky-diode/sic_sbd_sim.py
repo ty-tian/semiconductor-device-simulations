@@ -34,22 +34,29 @@ EPS0 = 8.8541878128e-14      # F/cm
 EPS_SIC = 9.7 * EPS0
 AREA = 0.02                  # cm^2
 A_STAR_SIC = 110.0           # A/(cm^2 K^2), 4H-SiC Richardson 常数
-A_STAR_SI = 110.0
 PHI_B = 1.10                 # eV, Ti/4H-SiC 势垒高度（n 型）
 N_D = 1.0e16                 # cm^-3, 漂移区掺杂
+N_C_SIC = 1.7e19             # cm^-3, 4H-SiC 导带有效态密度 (300 K)
 R_S = 0.35                   # Ohm, 串联电阻（漂移区+欧姆接触）
 T0 = 300.0                   # K
 
 
+def builtin_potential(phi_b, temp):
+    """肖特基结内建电势 V_bi = Phi_B - V_T ln(N_C/N_D)."""
+    vt = K_B * temp / Q
+    return phi_b - vt * math.log(N_C_SIC / N_D)
+
+
 def thermionic_current(v, temp, phi_b=PHI_B, n_ideal=1.05, a_star=A_STAR_SIC):
-    """热电子发射电流密度（含镜像力势垒降低）.
+    """热电子发射电流（含镜像力势垒降低），单位 A.
 
     镜像力势垒降低: dPhi = sqrt(q E_m / (4 pi eps_s)), E_m = sqrt(2q N_D (V_bi - V)/eps_s)
     """
     v = np.asarray(v, dtype=float)
     vt = K_B * temp / Q
-    v_bi = phi_b - vt * math.log(N_D / 1.0e16)  # 简化内建电势
-    v_eff = np.maximum(v_bi - v, 1e-6)
+    v_bi = builtin_potential(phi_b, temp)
+    # 正向偏压超过 V_bi 后耗尽区消失，镜像力降低归零
+    v_eff = np.maximum(v_bi - v, 0.0)
     e_max = np.sqrt(2 * Q * N_D * v_eff / EPS_SIC)
     # 镜像力势垒降低 (以 eV 计): sqrt(q E_m / (4 pi eps_s)) 的量纲就是伏特，数值等于 eV
     dphi = np.sqrt(Q * e_max / (4 * math.pi * EPS_SIC))
@@ -119,22 +126,26 @@ def plot_iv_temperature():
 
 
 def plot_barrier_lowering():
-    """图2: 镜像力势垒降低随电压变化."""
-    v = np.linspace(0, 3.0, 300)
-    vt = K_B * T0 / Q
-    v_eff = np.maximum(PHI_B - v, 1e-6)
+    """图2: 镜像力势垒降低随偏压变化（反向偏压起主导）."""
+    v = np.linspace(-10.0, builtin_potential(PHI_B, T0), 300)
+    v_eff = np.maximum(builtin_potential(PHI_B, T0) - v, 0.0)
     e_max = np.sqrt(2 * Q * N_D * v_eff / EPS_SIC)
     dphi = np.sqrt(Q * e_max / (4 * math.pi * EPS_SIC))
+    dphi_zero = float(np.interp(0.0, v, dphi))
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
     ax.plot(v, dphi * 1000, color="#E45756", lw=1.8)
-    ax.set_xlabel("V_forward (V)")
+    ax.axvline(0.0, color="0.5", ls="--", lw=0.9)
+    ax.plot([0.0], [dphi_zero * 1000], "o", color="#4C78A8", ms=5,
+            label=f"zero bias: {dphi_zero*1000:.1f} meV")
+    ax.set_xlabel("Applied bias V (V), negative = reverse")
     ax.set_ylabel("barrier lowering (meV)")
     ax.set_title("Image-force barrier lowering vs bias")
     ax.grid(alpha=0.3)
+    ax.legend(fontsize=9)
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig2_barrier_lowering.png", dpi=160)
     plt.close(fig)
-    return dphi[-1]
+    return dphi_zero
 
 
 def plot_richardson():
@@ -197,18 +208,19 @@ def main():
         },
         "parameters": {
             "Phi_B_eV": PHI_B, "A_cm2": AREA, "A_star": A_STAR_SIC,
-            "N_D_cm-3": N_D, "R_s_Ohm": R_S,
+            "N_D_cm-3": N_D, "N_C_cm-3": N_C_SIC, "R_s_Ohm": R_S,
+            "V_bi_300K_V": round(float(builtin_potential(PHI_B, T0)), 6),
         },
         "extracted": {
             "Phi_B_Richardson_eV": round(float(phi_ext), 6),
-            "barrier_lowering_at_3V_meV": round(float(dphi_max * 1000), 4),
+            "barrier_lowering_zero_bias_meV": round(float(dphi_max * 1000), 4),
             "BV_SiC_at_ND_V": round(bv_sic_at_nd, 2),
             "BV_Si_at_ND_V": round(bv_si_at_nd, 2),
         },
         "invariants": {k: float(f"{v:.6e}") for k, v in inv.items()},
         "my_modifications": {
             "temperature_range_K": [280, 450],
-            "doping_comparison_range_cm-3": [float(nd[0]) if False else 1e14, 1e17],
+            "doping_comparison_range_cm-3": [1e14, 1e17],
         },
     }
     with open(DATA_DIR / "metrics.json", "w", encoding="utf-8") as f:
@@ -226,7 +238,7 @@ def main():
     print("=== SiC SBD 结果 ===")
     print(f"势垒高度(配置)   = {PHI_B:.4f} eV")
     print(f"势垒高度(Richardson 提取) = {phi_ext:.4f} eV")
-    print(f"镜像力势垒降低@3V = {dphi_max*1000:.2f} meV")
+    print(f"镜像力势垒降低@零偏 = {dphi_max*1000:.2f} meV")
     print(f"BV(SiC) @ N_D={N_D:.0e} = {bv_sic_at_nd:.1f} V")
     print(f"BV(Si)  @ 同掺杂   = {bv_si_at_nd:.1f} V")
     print(f"SiC/Si 击穿比      = {bv_sic_at_nd/bv_si_at_nd:.2f}x")

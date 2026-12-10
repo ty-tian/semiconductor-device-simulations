@@ -18,7 +18,7 @@
 
 | 项目 | 核心内容 | 关键结果 |
 |---|---|---|
-| [4H-SiC 肖特基二极管仿真](sic-schottky-diode/) | 热电子发射、镜像力势垒降低、Richardson 提取 | Φ_B 1.075 eV，SiC/Si 击穿比 57.6× |
+| [4H-SiC 肖特基二极管仿真](sic-schottky-diode/) | 热电子发射、镜像力势垒降低、Richardson 提取 | Φ_B 1.074 eV，SiC/Si 击穿比 57.6× |
 | [AlGaN/GaN HEMT 2DEG 仿真](gan-hemt-2deg/) | 自发/压电极化、2DEG 密度、栅控与阈值 | n_s 1.5×10¹³ cm⁻²，V_TH −7.5 V |
 
 ## 快速运行

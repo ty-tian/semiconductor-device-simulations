@@ -76,13 +76,12 @@ def polarization_charge(x):
 def sheet_density(x, d_alm, vg=0.0, phi_b=PHI_B):
     """2DEG 面密度 (cm^-2).
 
-    n_s = sigma/q - (eps/d)(phi_b + dE_c - V_g)/q  （单位换算后）
+    n_s = sigma/q - (eps/d)(phi_b - dE_c - V_g)/q
     极化电荷越大、势垒越厚，2DEG 密度越高；栅压正偏增大密度。
     """
     sigma = polarization_charge(x)              # C/m^2
     eps = EPS_GA_N * 1e2                        # F/m (从 F/cm 换算)
-    d_m = d_alm * 1e-7                          # nm -> m (nm=1e-7 cm? 用 m: nm=1e-9m)
-    d_m = d_alm * 1e-9
+    d_m = d_alm * 1e-9                          # nm -> m
     # 栅控项：耗尽电场对应的电荷
     v_gate_term = eps * (phi_b - D_E_C - vg) / (d_m * Q)
     ns_m2 = sigma / Q - v_gate_term
@@ -90,11 +89,11 @@ def sheet_density(x, d_alm, vg=0.0, phi_b=PHI_B):
 
 
 def threshold_voltage(x, d_alm):
-    """阈值电压: n_s=0 时的栅压."""
+    """阈值电压: n_s = 0 时的栅压, V_TH = (phi_b - dE_c) - sigma*d/eps."""
     sigma = polarization_charge(x)
     eps = EPS_GA_N * 1e2
     d_m = d_alm * 1e-9
-    return (PHI_B - D_E_C) - (sigma / Q - 0) * Q * d_m / eps
+    return (PHI_B - D_E_C) - sigma * d_m / eps
 
 
 def plot_polarization_vs_x():

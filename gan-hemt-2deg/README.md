@@ -16,7 +16,7 @@
 - 自发极化：P_sp(x) = x·P_sp(AlN) + (1−x)·P_sp(GaN)，P_sp(GaN)=−0.034，P_sp(AlN)=−0.090 C/m²
 - 压电极化（(0001) 面双轴应变）：P_pz = 2ε_xx(e31 − e33·C13/C33)
 - 界面极化电荷：σ = P_sp(GaN) − [P_sp(AlGaN) + P_pz(AlGaN)]
-- 2DEG 面密度：n_s = σ/q − ε(V_bi − V_G)/(q·d)，势垒越厚、极化越强，n_s 越高
+- 2DEG 面密度：n_s = σ/q − ε(Φ_b − ΔE_c − V_G)/(q·d)，势垒越厚、极化越强，n_s 越高
 - 阈值电压：V_TH = Φ_b − ΔE_c − σ·d/ε
 
 ## 三、结果

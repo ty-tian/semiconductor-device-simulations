@@ -11,6 +11,7 @@
     "duty_cycle": 0.5
   },
   "at_600V": {
+    "column_height_um": 20.0,
     "conventional_R_sp_Ohm_cm2": 0.1029661,
     "superjunction_R_sp_Ohm_cm2": 0.004993207,
     "improvement_factor": 20.62

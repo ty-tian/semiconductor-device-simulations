@@ -9,16 +9,18 @@
     "A_cm2": 0.02,
     "A_star": 110.0,
     "N_D_cm-3": 1e+16,
-    "R_s_Ohm": 0.35
+    "N_C_cm-3": 1.7e+19,
+    "R_s_Ohm": 0.35,
+    "V_bi_300K_V": 0.907703
   },
   "extracted": {
-    "Phi_B_Richardson_eV": 1.074679,
-    "barrier_lowering_at_3V_meV": 0.9522,
+    "Phi_B_Richardson_eV": 1.073668,
+    "barrier_lowering_zero_bias_meV": 29.3916,
     "BV_SiC_at_ND_V": 1675.17,
     "BV_Si_at_ND_V": 29.1
   },
   "invariants": {
-    "phi_extracted_vs_config_rel_err": 0.02301946,
+    "phi_extracted_vs_config_rel_err": 0.02393779,
     "sic_si_breakdown_ratio": 57.5736
   },
   "my_modifications": {
