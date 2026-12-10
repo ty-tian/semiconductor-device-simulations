@@ -1,0 +1,41 @@
+{
+  "model": "long-channel square-law enhancement NMOS + avalanche + silicon limit",
+  "reference": {
+    "standard_mosfet_equations": "https://en.wikipedia.org/wiki/MOSFET",
+    "note": "教材通式：线性/饱和区平方律、体效应阈值、单边突变结雪崩击穿"
+  },
+  "baseline_device": {
+    "tox_nm": 100.00000000000001,
+    "NA_cm-3": 1e+16,
+    "W_over_L": 10000.0,
+    "N_drift_cm-3": 500000000000000.0,
+    "W_B_um": 38.79497249356091
+  },
+  "extracted": {
+    "V_TH_formula_V": 1.624481,
+    "V_TH_linear_extracted_V": 1.624481,
+    "k_muCoxWoverL_A_per_V2": 0.172657,
+    "BV_DSS_V": 581.925,
+    "R_sp_Ohm_cm2": 0.09685567,
+    "R_DS_on_Ohm": 0.387423
+  },
+  "invariants": {
+    "vth_formula_vs_extracted_rel_err": 2.733729e-16,
+    "rsp_vs_silicon_limit_rel_err": 1.432832e-16,
+    "rds_on_from_rsp_Ohm": 0.3874227
+  },
+  "my_modifications": {
+    "N_drift_sweep_cm-3": [
+      10000000000000.0,
+      1e+17
+    ],
+    "BV_range_V": [
+      2.91,
+      29096.229
+    ],
+    "tox_sweep_nm": [
+      20.0,
+      200.0
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "reference": {
+    "poisson_finite_difference_tutorial": "https://wenku.csdn.net/column/9upxx5nwxiq",
+    "device_benchmark_report": "https://github.com/ilo-love7/drift-diffusion-pn-junction"
+  },
+  "material": "Si, 300 K, eps_r=11.7, ni=1e10 cm^-3",
+  "doping": {
+    "NA_cm-3": 1e+16,
+    "ND_cm-3": 1e+17
+  },
+  "equilibrium": {
+    "V_bi_V": 0.773844,
+    "W_um": 0.33178,
+    "x_p_um": 0.301618,
+    "x_n_um": 0.030162,
+    "E_max_V_cm": 46648.01
+  },
+  "invariants": {
+    "charge_neutrality_rel_err": 0.0,
+    "field_voltage_closure_rel_err": 1.56e-16
+  },
+  "fd_vs_analytic_max_potential_error_V": 0.0005272,
+  "my_modifications": {
+    "doping_sweep_ND_range_cm-3": [
+      1000000000000000.0,
+      1e+18
+    ],
+    "reverse_bias_range_V": [
+      0.0,
+      -3.0
+    ],
+    "W_range_at_zero_bias_um": [
+      0.965105,
+      0.329919
+    ],
+    "E_max_range_at_zero_bias_V_cm": [
+      13569.31,
+      50519.74
+    ]
+  }
+}
