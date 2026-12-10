@@ -1,0 +1,39 @@
+{
+  "model": "Ambacher-style polarization model (simplified), analytic 2DEG",
+  "reference": {
+    "polarization_model": "https://en.wikipedia.org/wiki/High_electron_mobility_transistor",
+    "gan_material": "https://en.wikipedia.org/wiki/Gallium_nitride"
+  },
+  "parameters": {
+    "phi_b_eV": 1.1,
+    "delta_Ec_eV": 0.3,
+    "x_baseline": 0.25,
+    "barrier_nm": 25.0
+  },
+  "extracted": {
+    "P_sp_AlGaN_x0.25_C_m2": -0.048,
+    "P_pz_AlGaN_x0.25_C_m2": -0.012496,
+    "sigma_pol_C_m2": 0.026496,
+    "n_s_x0.25_25nm_cm-2": 14945790000000.0,
+    "V_TH_x0.25_25nm_V": -7.512387
+  },
+  "invariants": {
+    "sheet_density_cm-2": 14945790000000.0,
+    "threshold_voltage_V": -7.512387,
+    "polarization_charge_C_m2": 0.0264958,
+    "ns_typical_range_cm-2": [
+      1000000000000.0,
+      20000000000000.0
+    ]
+  },
+  "my_modifications": {
+    "Al_fraction_range": [
+      0.0,
+      0.4
+    ],
+    "barrier_thickness_range_nm": [
+      10.0,
+      40.0
+    ]
+  }
+}

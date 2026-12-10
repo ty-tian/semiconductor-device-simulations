@@ -1,0 +1,34 @@
+{
+  "model": "thermionic emission + image-force lowering + series resistance",
+  "reference": {
+    "thermionic_emission": "https://en.wikipedia.org/wiki/Schottky_diode",
+    "sic_properties": "https://en.wikipedia.org/wiki/Silicon_carbide"
+  },
+  "parameters": {
+    "Phi_B_eV": 1.1,
+    "A_cm2": 0.02,
+    "A_star": 110.0,
+    "N_D_cm-3": 1e+16,
+    "R_s_Ohm": 0.35
+  },
+  "extracted": {
+    "Phi_B_Richardson_eV": 1.074679,
+    "barrier_lowering_at_3V_meV": 0.9522,
+    "BV_SiC_at_ND_V": 1675.17,
+    "BV_Si_at_ND_V": 29.1
+  },
+  "invariants": {
+    "phi_extracted_vs_config_rel_err": 0.02301946,
+    "sic_si_breakdown_ratio": 57.5736
+  },
+  "my_modifications": {
+    "temperature_range_K": [
+      280,
+      450
+    ],
+    "doping_comparison_range_cm-3": [
+      100000000000000.0,
+      1e+17
+    ]
+  }
+}
