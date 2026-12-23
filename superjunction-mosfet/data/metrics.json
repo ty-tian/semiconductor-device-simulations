@@ -16,7 +16,7 @@
     "superjunction_R_sp_Ohm_cm2": 0.004993207,
     "improvement_factor": 20.62
   },
-  "my_modifications": {
+  "sweep_parameters": {
     "imbalance_range": [
       0.6,
       1.4

@@ -20,11 +20,11 @@
     "R_DS_on_Ohm": 0.387423
   },
   "invariants": {
-    "vth_formula_vs_extracted_rel_err": 2.733729e-16,
+    "vth_formula_vs_extracted_rel_err": 1.366865e-16,
     "rsp_vs_silicon_limit_rel_err": 1.432832e-16,
     "rds_on_from_rsp_Ohm": 0.3874227
   },
-  "my_modifications": {
+  "sweep_parameters": {
     "N_drift_sweep_cm-3": [
       10000000000000.0,
       1e+17

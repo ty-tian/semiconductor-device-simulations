@@ -69,16 +69,13 @@ def solve_with_rs(v_app, temp, phi_b=PHI_B):
     """含串联电阻的自洽求解：V_j = V_app - I R_s."""
     v_app = np.asarray(v_app, dtype=float)
     out = np.zeros_like(v_app)
-    for i, va in enumerate(v_app):
-        if va <= 0:
-            out[i] = thermionic_current(va, temp, phi_b)
+    for i, va in np.ndenumerate(v_app):
+        if va == 0:
             continue
         f = lambda vj: thermionic_current(vj, temp, phi_b) - (va - vj) / R_S
-        try:
-            vj = brentq(f, 0.0, va, xtol=1e-12)
-        except ValueError:
-            vj = va
-        out[i] = (va - vj) / R_S
+        vj = brentq(f, min(0.0, va), max(0.0, va), xtol=1e-14)
+        # Avoid subtracting nearly equal voltages at low currents.
+        out[i] = thermionic_current(vj, temp, phi_b)
     return out
 
 
@@ -149,7 +146,7 @@ def plot_barrier_lowering():
 
 
 def plot_richardson():
-    """图3（自有改动）: Richardson 图与势垒提取."""
+    """图3: Richardson 图与势垒提取."""
     temps = np.linspace(280, 450, 60)
     inv_t, y, phi_ext = richardson_extraction(temps)
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
@@ -169,7 +166,7 @@ def plot_richardson():
 
 
 def plot_sic_vs_si():
-    """图4（自有改动）: Si vs 4H-SiC 击穿电压对比."""
+    """图4: Si vs 4H-SiC 击穿电压对比."""
     nd = np.logspace(14, 17, 60)
     bv_si = np.array([theoretical_bv("Si", n) for n in nd])
     bv_sic = np.array([theoretical_bv("SiC", n) for n in nd])
@@ -218,7 +215,7 @@ def main():
             "BV_Si_at_ND_V": round(bv_si_at_nd, 2),
         },
         "invariants": {k: float(f"{v:.6e}") for k, v in inv.items()},
-        "my_modifications": {
+        "sweep_parameters": {
             "temperature_range_K": [280, 450],
             "doping_comparison_range_cm-3": [1e14, 1e17],
         },

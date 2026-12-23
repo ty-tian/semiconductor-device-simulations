@@ -20,7 +20,7 @@
     "field_voltage_closure_rel_err": 1.56e-16
   },
   "fd_vs_analytic_max_potential_error_V": 0.0005272,
-  "my_modifications": {
+  "sweep_parameters": {
     "doping_sweep_ND_range_cm-3": [
       1000000000000000.0,
       1e+18

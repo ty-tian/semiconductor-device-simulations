@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>600 V 超结 MOSFET · 掺杂相关性试验</title>
+<style>
+body{margin:0 auto;padding:4vw;max-width:900px;color:#18324b;font:16px/1.8 'Microsoft YaHei',sans-serif}
+header{border-top:5px solid #00796d;padding-top:18px;color:#00796d;font-weight:bold}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.4}h2{font-size:21px;margin:28px 0 8px}
+svg{width:100%;height:auto}aside{padding:14px 20px;background:#edf7f5;border-left:4px solid #00796d}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #cad9df;text-align:left}
+small{display:block;color:#52657a}section{overflow:auto}@media print{body{font-size:11pt;padding:0}svg{max-height:270px}}
+</style>
+<header>器件物理研究练习　 /　600 V 超结 MOSFET</header>
+<h1>两侧掺杂偏差反向时，低电阻设计还能达标吗？</h1>
+<aside>在 29 μm 柱高、2 μm 周期下，较高掺杂让名义漂移区比导通电阻从 7.240 降至 6.895 mΩ·cm²。但当两柱偏差完全反向，模拟通过率从独立情形的 99.53% 降至 98.60%，低于 99% 目标。</aside>
+<h2>01　固定波动幅度，只改变相关性</h2>
+每侧掺杂和柱高的相对标准差均为 1%，n 柱宽度标准差为 10 nm。两柱同向偏移时，电荷更容易相互抵消。反向偏移时，净电荷增加，纵向峰值电场更容易越过筛选上限。
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+<rect width="880" height="410" fill="white"/><g font-family="Microsoft YaHei, sans-serif">
+<text x="100" y="30" font-size="15" fill="#344b60" text-anchor="start">模拟通过率</text>
+<text x="420" y="30" font-size="15" fill="#bd521c" text-anchor="middle">●   较高掺杂  1.05 × 10¹⁶ cm⁻³</text>
+<text x="702" y="30" font-size="15" fill="#00796d" text-anchor="middle">●   对照  1.00 × 10¹⁶ cm⁻³</text>
+<path d="M100 60 H820" stroke="#dbe4e9" stroke-dasharray="5 4"/>
+<text x="85" y="65" font-size="15" fill="#344b60" text-anchor="end">100.0%</text>
+<path d="M100 140.00000000000006 H820" stroke="#dbe4e9" stroke-dasharray="5 4"/>
+<text x="85" y="145.00000000000006" font-size="15" fill="#344b60" text-anchor="end">99.5%</text>
+<path d="M100 220.00000000000014 H820" stroke="#526277" stroke-dasharray="5 4"/>
+<text x="85" y="225.00000000000014" font-size="15" fill="#344b60" text-anchor="end">99.0%</text>
+<path d="M100 300.0000000000002 H820" stroke="#dbe4e9" stroke-dasharray="5 4"/>
+<text x="85" y="305.0000000000002" font-size="15" fill="#344b60" text-anchor="end">98.5%</text>
+<text x="100.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">-1</text>
+<text x="190.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">-0.75</text>
+<text x="280.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">-0.5</text>
+<text x="370.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">-0.25</text>
+<text x="460.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">0</text>
+<text x="550.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">0.25</text>
+<text x="640.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">0.5</text>
+<text x="730.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">0.75</text>
+<text x="820.0" y="350" font-size="15" fill="#344b60" text-anchor="middle">1</text>
+<text x="460" y="389" font-size="15" fill="#344b60" text-anchor="middle">两侧掺杂偏差相关系数  ρ</text>
+<polyline points="100.0,284.7199999999996 190.0,238.24000000000063 280.0,201.04000000000028 370.0,166.96000000000083 460.0,134.79999999999976 550.0,109.12000000000027 640.0,90.16000000000041 730.0,75.11999999999958 820.0,67.75999999999932" stroke="#bd521c" stroke-width="3" fill="none"/>
+<path d="M100.0 293.12229347069115 V276.61638497189807" stroke="#bd521c" stroke-width="2"/>
+<circle cx="100.0" cy="284.7199999999996" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<text x="100.0" y="310.7199999999996" font-size="15" fill="#bd521c" text-anchor="middle">98.60%</text>
+<path d="M190.0 245.75144468622364 V231.0290192321313" stroke="#bd521c" stroke-width="2"/>
+<circle cx="190.0" cy="238.24000000000063" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M280.0 207.74715198514167 V194.63474092844586" stroke="#bd521c" stroke-width="2"/>
+<circle cx="280.0" cy="201.04000000000028" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M370.0 172.82764954678015 V161.3955525108301" stroke="#bd521c" stroke-width="2"/>
+<circle cx="370.0" cy="166.96000000000083" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M460.0 139.73788012952633 V130.16655731751166" stroke="#bd521c" stroke-width="2"/>
+<circle cx="460.0" cy="134.79999999999976" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<text x="460.0" y="160.79999999999976" font-size="15" fill="#bd521c" text-anchor="middle">99.53%</text>
+<path d="M550.0 113.15499036187177 V105.39043355284278" stroke="#bd521c" stroke-width="2"/>
+<circle cx="550.0" cy="109.12000000000027" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M640.0 93.3584751105711 V87.26767713074807" stroke="#bd521c" stroke-width="2"/>
+<circle cx="640.0" cy="90.16000000000041" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M730.0 77.43338100743053 V73.11334897819627" stroke="#bd521c" stroke-width="2"/>
+<circle cx="730.0" cy="75.11999999999958" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<path d="M820.0 69.4650022268592 V66.36201048470575" stroke="#bd521c" stroke-width="2"/>
+<circle cx="820.0" cy="67.75999999999932" r="4" fill="white" stroke="#bd521c" stroke-width="2"/>
+<polyline points="100.0,205.68000000000046 190.0,175.6000000000006 280.0,148.63999999999982 370.0,121.19999999999948 460.0,100.55999999999926 550.0,86.64000000000044 640.0,73.75999999999955 730.0,66.95999999999941 820.0,63.67999999999924" stroke="#00796d" stroke-width="3" fill="none"/>
+<path d="M100.0 212.49300215907448 V199.16871251425" stroke="#00796d" stroke-width="2"/>
+<circle cx="100.0" cy="205.68000000000046" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<text x="100.0" y="189.68000000000046" font-size="15" fill="#00796d" text-anchor="middle">99.09%</text>
+<path d="M190.0 181.69209096732914 V169.81077919461413" stroke="#00796d" stroke-width="2"/>
+<circle cx="190.0" cy="175.6000000000006" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M280.0 153.99889149177199 V143.5850143075767" stroke="#00796d" stroke-width="2"/>
+<circle cx="280.0" cy="148.63999999999982" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M370.0 125.6836152267406 V117.02134464866226" stroke="#00796d" stroke-width="2"/>
+<circle cx="370.0" cy="121.19999999999948" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M460.0 104.24222471951111 V97.18352801776348" stroke="#00796d" stroke-width="2"/>
+<circle cx="460.0" cy="100.55999999999926" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<text x="460.0" y="84.55999999999926" font-size="15" fill="#00796d" text-anchor="middle">99.75%</text>
+<path d="M550.0 89.65611104283106 V83.93017641524331" stroke="#00796d" stroke-width="2"/>
+<circle cx="550.0" cy="86.64000000000044" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M640.0 75.97457739662467 V71.85220483183791" stroke="#00796d" stroke-width="2"/>
+<circle cx="640.0" cy="73.75999999999955" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M730.0 68.58373316663652 V65.6433102760085" stroke="#00796d" stroke-width="2"/>
+<circle cx="730.0" cy="66.95999999999941" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+<path d="M820.0 64.90793657747446 V62.75923286260138" stroke="#00796d" stroke-width="2"/>
+<circle cx="820.0" cy="63.67999999999924" r="4" fill="white" stroke="#00796d" stroke-width="2"/>
+</g></svg>
+<small>每点 20 万次模拟，竖线为逐点 95% Wilson 区间。虚线 99% 为目标。左右端点是极端压力测试，连线仅引导阅读。</small>
+<h2>02　完全反向时，降低掺杂还是收紧柱宽公差？</h2>
+<p>用新随机种子复算，每组 50 万次。通过判据为耐压筛选指标 ≥ 600 V。设计要求为通过率的 95% Wilson 区间下限 ≥ 99%。</p>
+<section><table><thead><tr><th>掺杂 (10¹⁶ cm⁻³)</th><th>柱宽标准差</th><th>通过率</th><th>95% 区间</th></tr></thead><tbody><tr><td>1.05</td><td>10 nm</td><td>98.621%</td><td>98.588% – 98.653%</td></tr><tr><td>1.00</td><td>10 nm</td><td>99.107%</td><td>99.081% – 99.133%</td></tr><tr><td>1.05</td><td>8 nm</td><td>99.330%</td><td>99.307% – 99.353%</td></tr></tbody></table></section>
+<p>在平均柱宽无偏时，若维持 10 nm 波动，可选较低掺杂。若能将标准差控制到 8 nm，模型允许保留低电阻方案。8 nm 是待验证的工艺假设，未证明是最宽许可值。</p>
+<h2>03　如果柱宽整体偏移，8 nm 还够吗？</h2>
+<p>保持两侧掺杂完全反向波动，固定高掺杂方案。每行改变随机波动的标准差，每列改变 n 柱平均宽度相对 1 μm 的偏移，p 柱宽度随之反向变化。每格模拟 30 万次。</p>
+<section><table><thead><tr><th>标准差</th><th>−5 nm</th><th>−3 nm</th><th>0 nm</th><th>+3 nm</th><th>+5 nm</th></tr></thead><tbody><tr><td>10 nm</td><td style="color:#a03a14">98.009%</td><td style="color:#a03a14">98.381%</td><td style="color:#a03a14">98.614%</td><td style="color:#a03a14">98.372%</td><td style="color:#a03a14">97.981%</td></tr><tr><td>8 nm</td><td style="color:#a03a14">98.888%</td><td style="color:#00796d">99.168%</td><td style="color:#00796d">99.325%</td><td style="color:#00796d">99.184%</td><td style="color:#a03a14">98.884%</td></tr><tr><td>6 nm</td><td style="color:#00796d">99.411%</td><td style="color:#00796d">99.597%</td><td style="color:#00796d">99.712%</td><td style="color:#00796d">99.609%</td><td style="color:#00796d">99.427%</td></tr></tbody></table></section>
+<small>绿色为区间下限达到 99%，棕色为未达到。各格区间独立判定，未作多重比较校正。</small>
+<p>标准差为 8 nm 时，平均偏移 ±3 nm 的两个采样点均达标，±5 nm 的两个点均未达标。标准差为 6 nm 时，五个采样点均达标。换用另一随机种子、每格 50 万次复核，15 个点的判定全部一致。</p>
+<aside>设计建议：还需同时测量平均偏移和随机离散度。若实测偏移接近 5 nm，应优先比较重新校准柱宽中心与收紧随机波动的成本。未扫描的连续区间仍需验证。</aside>
+<h2>04　如何核对结果</h2>
+<p>用一阶电荷失衡近似独立推算 18 个点，与模拟相差最多 0.038 个百分点。两种算法共用物理假设。实际工艺需测量相邻柱的掺杂与宽度分布，并用二维器件仿真或测试结构复核。</p>
+<small>基于完全耗尽、固定临界场和恒定迁移率的静电近似。未计柱端效应、部分耗尽和冲击电离。模拟通过率不能代表产线良率。代码与种子见 sj-window 目录。</small></html>

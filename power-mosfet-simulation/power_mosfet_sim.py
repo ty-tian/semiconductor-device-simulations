@@ -1,8 +1,8 @@
 """N 沟道增强型功率 MOSFET 特性仿真（标准平方律模型 + 硅极限）.
 
 基于半导体器件物理的标准 MOSFET 平方律模型（教材通式），用 NumPy 实现
-输出特性、转移特性、阈值电压提取、导通电阻与击穿电压，并加入自有改动：
-栅氧厚度 / 沟道宽长比 / 漂移区掺杂的参数扫描与硅极限权衡曲线。
+输出特性、转移特性、阈值电压提取、导通电阻与击穿电压，并扫描以下参数：
+栅氧厚度、漂移区掺杂。
 
 模型为教学级长沟道平方律，忽略 short-channel、速度饱和与自热效应——
 这些边界在 README 中明确标注。
@@ -176,7 +176,7 @@ def plot_breakdown(bv):
 
 
 def plot_silicon_limit():
-    """图4（自有改动）: 漂移掺杂扫描下的 BV-R_sp 硅极限权衡."""
+    """图4: 漂移掺杂扫描下的 BV-R_sp 硅极限权衡."""
     nd = np.logspace(13, 17, 60)
     bv = np.array([breakdown_voltage(n) for n in nd])
     rsp = np.array([r_on_specific(n) for n in nd])
@@ -203,7 +203,7 @@ def plot_silicon_limit():
 
 
 def plot_tox_sweep():
-    """图5（自有改动）: 栅氧厚度对阈值电压的影响."""
+    """图5: 栅氧厚度对阈值电压的影响."""
     tox_nm = np.linspace(20, 200, 100)
     vths = np.array([threshold_voltage(t * 1e-7) for t in tox_nm])
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
@@ -262,7 +262,7 @@ def main():
             "R_DS_on_Ohm": round(rds_on, 6),
         },
         "invariants": {key: float(f"{val:.6e}") for key, val in inv.items()},
-        "my_modifications": {
+        "sweep_parameters": {
             "N_drift_sweep_cm-3": [float(nd[0]), float(nd[-1])],
             "BV_range_V": [round(float(bv_arr[-1]), 3), round(float(bv_arr[0]), 3)],
             "tox_sweep_nm": [float(tox_nm[0]), float(tox_nm[-1])],

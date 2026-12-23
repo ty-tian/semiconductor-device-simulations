@@ -79,6 +79,8 @@ def sheet_density(x, d_alm, vg=0.0, phi_b=PHI_B):
     n_s = sigma/q - (eps/d)(phi_b - dE_c - V_g)/q
     极化电荷越大、势垒越厚，2DEG 密度越高；栅压正偏增大密度。
     """
+    if d_alm <= 0:
+        raise ValueError("Barrier thickness must be positive")
     sigma = polarization_charge(x)              # C/m^2
     eps = EPS_GA_N * 1e2                        # F/m (从 F/cm 换算)
     d_m = d_alm * 1e-9                          # nm -> m
@@ -90,6 +92,8 @@ def sheet_density(x, d_alm, vg=0.0, phi_b=PHI_B):
 
 def threshold_voltage(x, d_alm):
     """阈值电压: n_s = 0 时的栅压, V_TH = (phi_b - dE_c) - sigma*d/eps."""
+    if d_alm <= 0:
+        raise ValueError("Barrier thickness must be positive")
     sigma = polarization_charge(x)
     eps = EPS_GA_N * 1e2
     d_m = d_alm * 1e-9
@@ -118,7 +122,7 @@ def plot_polarization_vs_x():
 
 
 def plot_2deg_vs_x():
-    """图2（自有改动）: 2DEG 密度随 Al 组分变化."""
+    """图2: 2DEG 密度随 Al 组分变化."""
     x = np.linspace(0.05, 0.4, 100)
     ns = np.array([sheet_density(xi, 25.0) for xi in x])
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
@@ -136,7 +140,7 @@ def plot_2deg_vs_x():
 
 
 def plot_vth_vs_thickness():
-    """图3（自有改动）: 阈值电压随势垒厚度变化."""
+    """图3: 阈值电压随势垒厚度变化."""
     d = np.linspace(10, 40, 100)
     vth = np.array([threshold_voltage(0.25, di) for di in d])
     fig, ax = plt.subplots(figsize=(7.6, 4.8))
@@ -153,9 +157,9 @@ def plot_vth_vs_thickness():
 
 
 def plot_gate_control():
-    """图4: 2DEG 密度随栅压变化（耗尽型 -> 增强型）.
+    """图4: 2DEG 密度随栅压变化（两种铝组分）.
     
-    负栅压耗尽 2DEG，正栅压增强；V_TH 由外推得到。
+    负栅压耗尽 2DEG，正栅压增强；V_TH 由零面密度条件给出。
     """
     vg = np.linspace(-6, 2, 200)
     ns_x025 = np.array([sheet_density(0.25, 25.0, v) for v in vg])
@@ -210,7 +214,7 @@ def main():
         },
         "invariants": {k: (float(f"{v:.6e}") if isinstance(v, float) else v)
                        for k, v in inv.items()},
-        "my_modifications": {
+        "sweep_parameters": {
             "Al_fraction_range": [float(x_arr[0]), float(x_arr[-1])],
             "barrier_thickness_range_nm": [float(d_arr[0]), float(d_arr[-1])],
         },

@@ -1,0 +1,98 @@
+{
+  "original": {
+    "0.5": {
+      "depth_um": 20,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 4.99320725956861,
+      "pass_fraction": 0.0,
+      "wilson_low": 0,
+      "wilson_high": 7.682327414499629e-05,
+      "p01_capacity_V": 530.0805042273646,
+      "p95_mohm_cm2": 5.064809691228142
+    },
+    "1": {
+      "depth_um": 20,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 4.99320725956861,
+      "pass_fraction": 2e-05,
+      "wilson_low": 3.5304998228322403e-06,
+      "wilson_high": 0.00011328970139119826,
+      "p01_capacity_V": 480.5598429979346,
+      "p95_mohm_cm2": 5.137542849234295
+    },
+    "1.5": {
+      "depth_um": 20,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 4.99320725956861,
+      "pass_fraction": 0.00056,
+      "wilson_low": 0.0003874916556114032,
+      "wilson_high": 0.0008092455764665506,
+      "p01_capacity_V": 431.10963977446073,
+      "p95_mohm_cm2": 5.2116233516022055
+    }
+  },
+  "depth_only": {
+    "0.5": {
+      "depth_um": 29,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 7.240150526374486,
+      "pass_fraction": 1.0,
+      "wilson_low": 0.9999231767258548,
+      "wilson_high": 0.9999999999999999,
+      "p01_capacity_V": 736.7237850933878,
+      "p95_mohm_cm2": 7.343974052280808
+    },
+    "1": {
+      "depth_um": 29,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 7.240150526374486,
+      "pass_fraction": 0.99718,
+      "wilson_low": 0.9966754472434369,
+      "wilson_high": 0.9976081627656841,
+      "p01_capacity_V": 632.8615982124591,
+      "p95_mohm_cm2": 7.449437131389728
+    },
+    "1.5": {
+      "depth_um": 29,
+      "doping_e15": 10,
+      "nominal_mohm_cm2": 7.240150526374486,
+      "pass_fraction": 0.9556,
+      "wilson_low": 0.9537592495855287,
+      "wilson_high": 0.9573707490470704,
+      "p01_capacity_V": 529.2507540863508,
+      "p95_mohm_cm2": 7.556853859823199
+    }
+  },
+  "selected": {
+    "0.5": {
+      "depth_um": 29,
+      "doping_e15": 10.5,
+      "nominal_mohm_cm2": 6.8953814536899865,
+      "pass_fraction": 1.0,
+      "wilson_low": 0.9999231767258548,
+      "wilson_high": 0.9999999999999999,
+      "p01_capacity_V": 728.3973125400123,
+      "p95_mohm_cm2": 6.994261002172199
+    },
+    "1": {
+      "depth_um": 29,
+      "doping_e15": 10.5,
+      "nominal_mohm_cm2": 6.8953814536899865,
+      "pass_fraction": 0.99482,
+      "wilson_low": 0.9941516465196998,
+      "wilson_high": 0.9954123260952754,
+      "p01_capacity_V": 619.430843667599,
+      "p95_mohm_cm2": 7.094702029894978
+    },
+    "1.5": {
+      "depth_um": 29,
+      "doping_e15": 10.5,
+      "nominal_mohm_cm2": 6.8953814536899865,
+      "pass_fraction": 0.94162,
+      "wilson_low": 0.9395307721579704,
+      "wilson_high": 0.9436413744533738,
+      "p01_capacity_V": 510.5693854184373,
+      "p95_mohm_cm2": 7.197003676022094
+    }
+  }
+}

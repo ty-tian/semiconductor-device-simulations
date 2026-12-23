@@ -74,7 +74,7 @@ def sj_rsp(l_col, n_col, duty=0.5):
 
 
 def plot_charge_balance():
-    """图1（自有改动）: 电荷失衡对击穿电压的影响."""
+    """图1: 电荷失衡对击穿电压的影响."""
     imbalance = np.linspace(0.6, 1.4, 200)
     l_col = column_height_for_bv(600.0)   # 以 600 V 等级柱高为基准
     bv = np.array([sj_breakdown(l_col, cb) for cb in imbalance])
@@ -94,10 +94,10 @@ def plot_charge_balance():
 
 
 def plot_aspect_ratio():
-    """图2（自有改动）: 柱宽高比对击穿电压的影响.
+    """图2: 柱宽高比对击穿电压的影响.
 
     固定柱宽，柱高 = aspect * 柱宽；柱高越大击穿电压越高。
-    同时校验横向耗尽是否充分（柱宽须小于横向耗尽宽度）。
+    仅展示理想纵向场的缩放关系，横向耗尽限制由图 4 单独给出。
     """
     aspect = np.linspace(2, 30, 200)   # 柱高/柱宽
     n_col = 1e16
@@ -141,7 +141,7 @@ def plot_silicon_limit_break():
 
 
 def plot_doping_scan():
-    """图4（自有改动）: 柱掺杂对 R_sp 与横向耗尽的影响.
+    """图4: 柱掺杂对 R_sp 与横向耗尽的影响.
 
     固定 600 V 目标（柱高固定），扫描柱掺杂：
     掺杂越高 R_sp 越低，但横向耗尽宽度变小，要求柱宽更细（工艺难度上升）。
@@ -197,7 +197,7 @@ def main():
             "superjunction_R_sp_Ohm_cm2": float(f"{rsp_sj:.6e}"),
             "improvement_factor": round(float(rsp_c / rsp_sj), 2),
         },
-        "my_modifications": {
+        "sweep_parameters": {
             "imbalance_range": [float(imb[0]), float(imb[-1])],
             "aspect_ratio_range": [float(asp[0]), float(asp[-1])],
             "doping_scan_cm-3": [float(nd[0]), float(nd[-1])],

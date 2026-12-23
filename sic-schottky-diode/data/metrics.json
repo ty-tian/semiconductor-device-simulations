@@ -23,7 +23,7 @@
     "phi_extracted_vs_config_rel_err": 0.02393779,
     "sic_si_breakdown_ratio": 57.5736
   },
-  "my_modifications": {
+  "sweep_parameters": {
     "temperature_range_K": [
       280,
       450
