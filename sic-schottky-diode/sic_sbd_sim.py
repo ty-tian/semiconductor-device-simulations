@@ -4,7 +4,7 @@
 加入镜像力势垒降低(IMAGE-FORCE barrier lowering)与串联电阻自洽求解，
 并做温度扫描与 Richardson 图势垒高度提取。对比 Si 与 4H-SiC 的临界电场。
 
-模型为教学级一维解析模型，忽略隧穿、界面态与二维场分布，边界见 README。
+采用一维解析模型，忽略隧穿、界面态与二维场分布，边界见 README。
 
 依赖: numpy, scipy, matplotlib
 运行: python sic_sbd_sim.py
