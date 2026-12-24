@@ -1,6 +1,6 @@
 """一维突变 PN 结耗尽近似与泊松方程有限差分求解.
 
-参考公开教程的"用 NumPy 实现泊松方程数值解 + Matplotlib 可视化"思路,
+使用 NumPy 构建离散方程，使用 Matplotlib 绘制电势和电场分布，
 并参考公开器件仿真报告给出的 Si 解析基准值(V_bi / W / E_max 公式).
 扫描施主浓度和反向偏压。
 
@@ -84,7 +84,6 @@ def poisson_fd(NA, ND, Va, x=None):
     """有限差分求解 d^2 psi/dx^2 = -rho/eps, 上/下三对角用 scipy 求解.
 
     边界条件: psi(-xp)=0, psi(xn)=Vbi-Va (由耗尽近似给出).
-    这是复现公开教程里"泊松方程数值解"的核心步骤.
     """
     p = depletion_params(NA, ND, Va)
     xp, xn = p["xp"], p["xn"]
